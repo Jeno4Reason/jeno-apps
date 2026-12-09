@@ -42,7 +42,7 @@ Swara uses its supplied MediaFire URL. Jeno Music is unreleased, so its URL rema
 
 Other app metadata, release information and download URLs are centralized in `apps.js`. Do not commit large APK files to this static website.
 
-Screenshot galleries are generated from the folders above; do not edit `gallery-data.js` manually. Edit app features, confirmed release notes, and other metadata in `apps.js`. When release dates are added, the updates list sorts newest first. APK size is shown only when supplied in the metadata.
+Screenshot galleries are generated from the folders above; do not edit `gallery-data.js` manually. Edit app features, confirmed release notes, and other metadata in `apps.js`. Each app's `featureHighlights` populate its catalog card and detail-page highlights; its `features` entries define the categorized feature showcase. Keep capabilities specific to their app. Jeno Music's capabilities are presented as planned while it remains Coming Soon. When release dates are added, the updates list sorts newest first. APK size is shown only when supplied in the metadata.
 
 ## Deploy to Cloudflare Pages
 

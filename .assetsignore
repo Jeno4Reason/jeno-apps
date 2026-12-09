@@ -1,0 +1,10 @@
+worker/
+migrations/
+scripts/
+tests/
+README.md
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+.dev.vars*

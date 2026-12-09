@@ -34,7 +34,9 @@
   }
 
   function getStatusClass(app) {
-    return app.status === "Beta" ? " beta" : "";
+    if (app.status === "Beta") return " beta";
+    if (app.status === "Coming Soon") return " coming-soon";
+    return "";
   }
 
   function renderScreenshots(app, detail) {
@@ -70,6 +72,97 @@
     });
   }
 
+  function renderAppIcon(app, detail) {
+    const size = detail ? 72 : 56;
+    const className = detail ? "detail-icon" : "app-card-icon";
+    if (!app.iconImage) {
+      return '<span class="' + className + ' ' + escapeAttribute(app.iconClass) +
+        '" aria-hidden="true">' + escapeAttribute(app.icon) + '</span>';
+    }
+
+    const image = '<img src="' + escapeAttribute(app.iconImage) + '" alt="' +
+      escapeAttribute(app.iconAlt || (app.name + " app icon")) + '" width="' + size +
+      '" height="' + size + '" decoding="async"' + (detail ? "" : ' loading="lazy"') + '>';
+    if (app.slug === "swara") {
+      return '<span class="' + className + ' swara app-icon-frame">' +
+        image.replace("<img ", '<img class="app-icon-art" ') + '</span>';
+    }
+    return image.replace("<img ", '<img class="' + className + ' app-icon-complete" ');
+  }
+
+  const featureIconPaths = {
+    library: '<path d="M3 4.5h10M3 8h10M3 11.5h6"/><path d="M12.5 10.5v4l3-2z"/>',
+    scan: '<path d="M5 3.5H3.5V6M11 3.5h1.5V6M5 12.5H3.5V10M11 12.5h1.5V10"/><circle cx="8" cy="8" r="2"/>',
+    browse: '<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>',
+    search: '<circle cx="7" cy="7" r="4"/><path d="m10 10 3 3"/>',
+    playlist: '<path d="M4 4h8M4 7h8M4 10h5"/><path d="M11 10.5v3l2.5-1.5z"/>',
+    artwork: '<rect x="2.5" y="3" width="11" height="10" rx="1.5"/><circle cx="6" cy="6.5" r="1"/><path d="m3.5 11 3-3 2 2 1.5-1.5 3 3"/>',
+    play: '<path d="M5 3.5v9l7-4.5z"/>',
+    media: '<path d="M4 3.5v9l7-4.5z"/><path d="M13 4v8"/>',
+    background: '<path d="M4 6a4 4 0 0 1 8 0c0 4 1.5 4 1.5 5h-11C2.5 11 4 10 4 6z"/><path d="M6.5 13h3"/>',
+    queue: '<path d="M3 4h8M3 7h8M3 10h5"/><path d="M11 9.5v4l3-2z"/>',
+    notification: '<path d="M4 6a4 4 0 0 1 8 0c0 4 1.5 4 1.5 5h-11C2.5 11 4 10 4 6z"/><path d="M6.5 13h3"/>',
+    theme: '<circle cx="8" cy="8" r="5"/><path d="M8 3v10M8 3a5 5 0 0 1 0 10"/>',
+    palette: '<path d="M8 2.5a5.5 5.5 0 1 0 0 11h1a1.5 1.5 0 0 0 1.1-2.5l-.5-.5a1 1 0 0 1 .7-1.7H12A2.5 2.5 0 0 0 14.5 6C14.5 4 11.6 2.5 8 2.5Z"/><circle cx="5.5" cy="6" r=".6"/><circle cx="8" cy="4.8" r=".6"/><circle cx="10.5" cy="6" r=".6"/>',
+    lyrics: '<path d="M4 3.5v7.2a2 2 0 1 1-1.5-1.9V5l8-2v5.7a2 2 0 1 1-1.5-1.9V3.8z"/>',
+    equalizer: '<path d="M4 3v10M8 3v10M12 3v10"/><path d="M2.5 6h3M6.5 10h3M10.5 5h3"/>',
+    timer: '<circle cx="8" cy="8.5" r="5"/><path d="M8 5.5v3l2 1M6.5 2h3"/>',
+    backup: '<path d="M4 11.5h8a2 2 0 0 0 .2-4A4.2 4.2 0 0 0 4.5 6a2.8 2.8 0 0 0-.5 5.5Z"/><path d="M8 8v5m-2-2 2 2 2-2"/>',
+    stream: '<path d="M3 8h2l1.5-4 3 8L11 8h2"/>',
+    link: '<path d="m6.5 10 4-4M5.5 6.5l-1 1a2.5 2.5 0 0 0 3.5 3.5l1-1m1.5-2.5 1-1A2.5 2.5 0 0 0 8 4l-1 1"/>',
+    device: '<rect x="4" y="2.5" width="8" height="11" rx="1.5"/><path d="M7 11h2"/>',
+    "now-playing": '<rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M6 10V6l4-1v4a1.5 1.5 0 1 1-1-1.4"/>',
+    tune: '<path d="M3 4h10M3 8h10M3 12h10"/><circle cx="6" cy="4" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="7" cy="12" r="1.2"/>',
+    mix: '<path d="M3 4h1.5c2.5 0 3 8 5.5 8H13"/><path d="m10.5 9.5 2.5 2.5-2.5 2.5M3 12h1.5c.8 0 1.4-.8 2-1.8M9 5.8c.4-1 1-1.8 2-1.8H13"/><path d="m10.5 1.5 2.5 2.5-2.5 2.5"/>',
+    download: '<path d="M8 2.5v7m-2.5-2.5L8 9.5l2.5-2.5M3 10.5v3h10v-3"/>',
+    settings: '<path d="M3 4h10M3 8h10M3 12h10"/><circle cx="6" cy="4" r="1.2"/><circle cx="10" cy="8" r="1.2"/><circle cx="7" cy="12" r="1.2"/>',
+    performance: '<path d="M3 11a5 5 0 1 1 10 0"/><path d="m8 8 2.5-2M5 11h6"/>',
+    cloud: '<path d="M4 11.5h8a2 2 0 0 0 .2-4A4.2 4.2 0 0 0 4.5 6a2.8 2.8 0 0 0-.5 5.5Z"/>',
+    "playlist-import": '<path d="M3 4h7M3 7h7M3 10h4"/><path d="M10 10v4m-2-2 2 2 2-2"/>'
+  };
+
+  function renderFeatureIcon(name) {
+    const paths = featureIconPaths[name] || featureIconPaths.library;
+    return '<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
+      paths + '</svg></span>';
+  }
+
+  function renderFeatureHighlights(app, detail) {
+    const highlights = Array.isArray(app.featureHighlights) ? app.featureHighlights : [];
+    if (!highlights.length) return "";
+    const items = highlights.map((highlight) =>
+      '<li class="feature-highlight">' + renderFeatureIcon(highlight.icon) +
+        '<span>' + escapeAttribute(highlight.title) + '</span></li>'
+    ).join("");
+
+    if (!detail) return '<ul class="feature-highlights feature-highlights-compact">' + items + '</ul>';
+    const planned = app.status === "Coming Soon";
+    return '<section class="feature-highlight-section" aria-labelledby="detail-highlights-title">' +
+      '<div class="feature-highlight-heading"><div><p class="feature-overline">' +
+        (planned ? "Planned for version " + escapeAttribute(app.version) : "Version " + escapeAttribute(app.version)) +
+        '</p><h2 id="detail-highlights-title">' + (planned ? "Planned highlights" : "Feature highlights") + '</h2></div>' +
+        '<p>' + (planned
+          ? "These capabilities are planned for Jeno Music's upcoming release."
+          : "A quick look at what makes Swara's beta music experience distinct.") + '</p></div>' +
+      '<ul class="feature-highlights">' + items + '</ul></section>';
+  }
+
+  function renderFeatureCategories(app) {
+    const categories = Array.isArray(app.features) ? app.features : [];
+    if (!categories.length) return '<p class="feature-empty">Feature details will be added when confirmed.</p>';
+    return '<div class="feature-categories">' + categories.map((category) =>
+      '<article class="feature-category" aria-labelledby="feature-category-' + escapeAttribute(app.slug) + '-' +
+        escapeAttribute(category.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '">' +
+        '<h3 class="feature-category-heading" id="feature-category-' + escapeAttribute(app.slug) + '-' +
+          escapeAttribute(category.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")) + '">' +
+          renderFeatureIcon(category.icon) + '<span>' + escapeAttribute(category.category) + '</span></h3>' +
+        '<ul class="feature-items">' + category.items.map((item) =>
+          '<li class="feature-item">' + renderFeatureIcon(item.icon) +
+            '<div><h4>' + escapeAttribute(item.title) + '</h4><p>' + escapeAttribute(item.description) + '</p></div></li>'
+        ).join("") +         '</ul></article>'
+    ).join("") + '</div>';
+  }
+
   function getDownloadState(app) {
     const url = app.downloadUrl;
     if (!url) return { label: "Coming Soon" };
@@ -84,32 +177,19 @@
     return { url: url };
   }
 
-  function renderDownloadAction(app) {
-    const download = getDownloadState(app);
-    const icon = '<svg class="download-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M8 1.5v8m-3-3 3 3 3-3M2.5 10.5v3h11v-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>' +
-      '</svg>';
-
-    if (!download.url) {
-      return '<button class="download-button" type="button" disabled>' + icon + '<span>' + download.label + '</span></button>';
-    }
-    return '<a class="download-button" href="' + escapeAttribute(download.url) +
-      '" target="_blank" rel="noopener noreferrer" aria-label="Download ' + escapeAttribute(app.name) +
-      ' from MediaFire (opens in a new tab)">' + icon + '<span>Download</span>' +
-      '<span class="download-external" aria-hidden="true">↗</span></a>';
-  }
-
   function renderCatalog() {
     const catalog = document.querySelector("#app-catalog");
     if (!catalog) return;
     catalog.innerHTML = Object.keys(apps).map((key) => {
       const app = apps[key];
-      const releaseNotes = app.releaseNotes || "Release notes to be added.";
+      const releaseNotes = app.releaseNotes ||
+        (app.status === "Coming Soon" ? "Planned for a future release." : "Release notes coming soon.");
       return '<article class="app-card">' +
         '<div class="app-card-top">' +
-          '<span class="app-card-icon ' + app.iconClass + '" aria-hidden="true">' + app.icon + '</span>' +
+          renderAppIcon(app, false) +
           '<div class="app-card-heading"><h3>' + app.name + '</h3><p>' + app.category + '</p></div>' +
-          '<span class="status-badge' + getStatusClass(app) + '">' + app.status + '</span>' +
+          (app.status === "Coming Soon" ? "" :
+            '<span class="status-badge' + getStatusClass(app) + '">' + app.status + '</span>') +
         '</div>' +
         '<p class="app-description">' + app.description + '</p>' +
         '<div class="app-meta"><span class="meta-chip">Version ' + app.version + '</span><span class="meta-chip">' + app.platform + '</span><span class="meta-chip">' + app.iconLabel + '</span>' +
@@ -117,9 +197,11 @@
         '</div>' +
         '<h4 class="gallery-title">Screenshots</h4>' +
         renderScreenshots(app, false) +
-        '<div class="feature-block"><h4 class="feature-title">Features</h4><p class="feature-placeholder">Feature details to be added.</p></div>' +
-        '<div class="card-bottom"><span class="release-note">' + releaseNotes + '</span>' +
-          renderDownloadAction(app) +
+        '<div class="feature-block"><h4 class="feature-title">' + (app.status === "Coming Soon" ? "Planned highlights" : "Highlights") + '</h4>' +
+          renderFeatureHighlights(app, false) + '</div>' +
+        '<div class="card-bottom"><span class="release-note">' + escapeAttribute(releaseNotes) + '</span>' +
+          '<div class="card-actions"><a class="app-details-link" href="/apps/' + escapeAttribute(app.slug) + '/">Explore App <span aria-hidden="true">↗</span></a>' +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join("");
@@ -128,17 +210,28 @@
   function renderTimeline() {
     const timeline = document.querySelector("#release-timeline");
     if (!timeline) return;
-    const sortedApps = Object.keys(apps).map((key) => apps[key]).sort((a, b) => {
+    const sortedApps = Object.keys(apps).map((key) => apps[key])
+      .filter((app) => app.releaseDate || app.releaseNotes)
+      .sort((a, b) => {
       if (!a.releaseDate && !b.releaseDate) return 0;
       if (!a.releaseDate) return 1;
       if (!b.releaseDate) return -1;
       return new Date(b.releaseDate) - new Date(a.releaseDate);
     });
+    if (!sortedApps.length) {
+      timeline.innerHTML =
+        '<div class="updates-empty">' +
+          '<span class="updates-empty-mark" aria-hidden="true">↗</span>' +
+          '<div><h3>Updates coming soon</h3>' +
+          '<p>Confirmed release notes will appear here when available.</p></div>' +
+        '</div>';
+      return;
+    }
     timeline.innerHTML = sortedApps.map((app) =>
       '<article class="timeline-item">' +
-        '<span class="timeline-date">' + (app.releaseDate || "Release date to be added") + '</span>' +
+        '<span class="timeline-date">' + (app.releaseDate || "Date not provided") + '</span>' +
         '<div><div class="timeline-app">' + app.name + '</div><span class="timeline-version">Version ' + app.version +
-          ' · ' + (app.releaseNotes || "Update notes to be added.") + '</span></div>' +
+          ' · ' + (app.releaseNotes || "Release notes not provided.") + '</span></div>' +
         '<span class="timeline-type' + getStatusClass(app) + '">' + app.releaseType + '</span>' +
       '</article>'
     ).join("");
@@ -157,10 +250,7 @@
     const title = document.querySelector("#detail-title");
     if (title) title.textContent = app.name;
     const icon = document.querySelector("#detail-icon");
-    if (icon) {
-      icon.textContent = app.icon;
-      icon.classList.add(app.iconClass);
-    }
+    if (icon) icon.outerHTML = renderAppIcon(app, true);
     const category = document.querySelector("#detail-category");
     if (category) category.textContent = app.platform + " · " + app.category;
     const description = document.querySelector("#detail-description");
@@ -168,7 +258,8 @@
     const status = document.querySelector("#detail-status");
     if (status) {
       status.textContent = app.status;
-      if (app.status === "Beta") status.classList.add("beta");
+      status.classList.toggle("beta", app.status === "Beta");
+      status.classList.toggle("coming-soon", app.status === "Coming Soon");
     }
 
     const meta = document.querySelector("#detail-meta");
@@ -196,17 +287,23 @@
     } else if (download) {
       download.disabled = true;
       download.setAttribute("aria-describedby", "download-note");
+      const comingSoon = app.status === "Coming Soon";
+      download.innerHTML = (comingSoon ? "Coming Soon" : downloadState.label) +
+        ' <span aria-hidden="true">↓</span>';
     }
     if (downloadNote) {
       if (downloadState.url) downloadNote.textContent = "Official APK download.";
       else if (downloadState.label === "Download unavailable") downloadNote.textContent = "The download link is currently unavailable.";
+      else if (app.status === "Coming Soon") downloadNote.textContent = "Jeno Music is planned for a future release. Download details will be shared when available.";
       else downloadNote.textContent = "APK file and download link will be added when available.";
     }
 
     const gallery = document.querySelector("#detail-gallery");
     if (gallery) gallery.innerHTML = renderScreenshots(app, true);
+    const highlights = document.querySelector("#detail-highlights");
+    if (highlights) highlights.innerHTML = renderFeatureHighlights(app, true);
     const features = document.querySelector("#detail-features");
-    if (features) features.textContent = app.features.length ? app.features.join(" · ") : "Feature details will be added when confirmed.";
+    if (features) features.innerHTML = renderFeatureCategories(app);
     const notes = document.querySelector("#detail-notes");
     if (notes) notes.textContent = app.releaseNotes || "Release notes have not been provided yet.";
     const asideVersion = document.querySelector("#aside-version");
@@ -391,8 +488,49 @@
     });
   }
 
+  function initializeMotionAndNavigation() {
+    if (!("IntersectionObserver" in window)) return;
+
+    const revealTargets = document.querySelectorAll(
+      ".section-heading h2, .about-copy h2, .contact-inner h2, .detail-section h2, .detail-aside h2, .signature-block"
+    );
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isReducedMotion && revealTargets.length) {
+      document.documentElement.classList.add("has-motion-reveal");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      revealTargets.forEach((target) => {
+        target.classList.add(target.classList.contains("signature-block") ? "reveal-signature" : "reveal-heading");
+        revealObserver.observe(target);
+      });
+    }
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll('.primary-nav a[href^="#"]');
+    if (!sections.length || !navLinks.length) return;
+    const linksById = new Map(Array.from(navLinks, (link) => [link.hash.slice(1), link]));
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const active = entries.filter((entry) => entry.isIntersecting)
+        .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top)[0];
+      if (!active) return;
+      navLinks.forEach((link) => {
+        const isCurrent = link === linksById.get(active.target.id);
+        link.classList.toggle("is-active", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
   renderCatalog();
   renderTimeline();
   renderDetails();
   initializeScreenshotGalleries();
+  initializeMotionAndNavigation();
 }());
