@@ -44,12 +44,22 @@ Other app metadata, release information and download URLs are centralized in `ap
 
 Screenshot galleries are generated from the folders above; do not edit `gallery-data.js` manually. Edit app features, confirmed release notes, and other metadata in `apps.js`. Each app's `featureHighlights` populate its catalog card and detail-page highlights; its `features` entries define the categorized feature showcase. Keep capabilities specific to their app. Jeno Music's capabilities are presented as planned while it remains Coming Soon. When release dates are added, the updates list sorts newest first. APK size is shown only when supplied in the metadata.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-1. Push the project to a GitHub repository.
-2. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git** and select the repository.
-3. Choose **None** as the framework preset. Set the build command to `node scripts/generate-screenshots.js` and the build output directory to `.` (the repository root).
-4. Deploy. The build step regenerates the screenshot manifest; the site has no server-side runtime.
-5. Add a custom domain from the Pages project's **Custom domains** settings if desired.
+The Worker entry point and D1 binding are configured in `wrangler.jsonc`. Static files are served from the repository root through the `ASSETS` binding. `.assetsignore` excludes Worker source, dependencies, migrations, and local/build tooling while keeping the public website, including `/ask/` and the owner-protected `/admin/` dashboard.
 
-After choosing a public domain, update the Open Graph and Twitter image metadata to an absolute URL if your social preview crawler requires it. The current root-relative logo path is `/assets/images/jeno_logo.jpeg`.
+Validate the build and Wrangler configuration without deploying:
+
+```powershell
+npm install
+npm run build
+npx wrangler deploy --dry-run
+```
+
+Deploy with:
+
+```powershell
+npm run deploy
+```
+
+Before deploying, configure the D1 database ID and the Worker environment values/secrets required by the question system in Cloudflare. Apply the remote database migration with `npm run db:migrate:remote` after the D1 database is configured. The migration changes that remote database; `npm run deploy` deploys the Worker. Neither command creates the D1 database or configures Cloudflare Access and Worker secrets for you.

@@ -20,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
     <script src="../main.js" defer></script>
-    <script src="ask.js" defer></script>
+    <script type="module" src="ask.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -51,6 +51,7 @@
           <h1 id="ask-title">Ask Jeno<span class="title-accent">.</span></h1>
           <p class="qa-personal-message">Have a question? Ask Jeno directly. I personally read and answer your questions.</p>
           <p class="qa-hero-note">Questions stay private until Jeno chooses to publish an answer. No chatbot, automated answers, or simulated conversations.</p>
+          <p class="qa-maintenance-notice" id="ask-maintenance-notice">Ask Jeno is temporarily unavailable while we complete setup.</p>
         </div>
       </section>
 
@@ -61,42 +62,45 @@
             <h2 id="question-form-title">What would you like to ask?</h2>
             <p class="qa-panel-intro">Share a question about the apps, a bug, an idea, or a collaboration.</p>
             <form id="question-form" action="/api/questions" method="post">
-              <div class="qa-fields">
-                <div class="qa-field">
-                  <label for="visitor-name">Your name</label>
-                  <input id="visitor-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+              <fieldset class="qa-form-fields" id="question-fields" disabled>
+                <legend class="sr-only">Question submission</legend>
+                <div class="qa-fields">
+                  <div class="qa-field">
+                    <label for="visitor-name">Your name</label>
+                    <input id="visitor-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+                  </div>
+                  <div class="qa-field">
+                    <label for="visitor-email">Email address <span>(private)</span></label>
+                    <input id="visitor-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-help" required>
+                    <small id="email-help">Your email is private and will not appear in published answers.</small>
+                  </div>
+                  <div class="qa-field">
+                    <label for="question-category">Category</label>
+                    <select id="question-category" name="category" required>
+                      <option value="General">General</option>
+                      <option value="Jeno Music">Jeno Music</option>
+                      <option value="Swara">Swara</option>
+                      <option value="Bug Report">Bug Report</option>
+                      <option value="Feature Request">Feature Request</option>
+                      <option value="Collaboration">Collaboration</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="qa-field">
+                    <label for="visitor-question">Your question</label>
+                    <textarea id="visitor-question" name="question" rows="6" minlength="3" maxlength="2000" aria-describedby="question-help" required></textarea>
+                    <small id="question-help">Maximum 2000 characters.</small>
+                  </div>
+                  <div class="qa-trap" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                  </div>
                 </div>
-                <div class="qa-field">
-                  <label for="visitor-email">Email address <span>(private)</span></label>
-                  <input id="visitor-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-help" required>
-                  <small id="email-help">Your email is private and will not appear in published answers.</small>
-                </div>
-                <div class="qa-field">
-                  <label for="question-category">Category</label>
-                  <select id="question-category" name="category" required>
-                    <option value="General">General</option>
-                    <option value="Jeno Music">Jeno Music</option>
-                    <option value="Swara">Swara</option>
-                    <option value="Bug Report">Bug Report</option>
-                    <option value="Feature Request">Feature Request</option>
-                    <option value="Collaboration">Collaboration</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div class="qa-field">
-                  <label for="visitor-question">Your question</label>
-                  <textarea id="visitor-question" name="question" rows="6" minlength="3" maxlength="2000" aria-describedby="question-help" required></textarea>
-                  <small id="question-help">Maximum 2000 characters.</small>
-                </div>
-                <div class="qa-trap" aria-hidden="true">
-                  <label for="website">Leave this field empty</label>
-                  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-              </div>
-              <button class="button button-primary qa-submit" id="question-submit" type="submit">Send question <span aria-hidden="true">↗</span></button>
+                <button class="button button-primary qa-submit" id="question-submit" type="submit">Send question <span aria-hidden="true">↗</span></button>
+              </fieldset>
               <p class="qa-status" id="question-status" role="status" aria-live="polite"></p>
             </form>
-            <noscript><p class="qa-inline-error">Enable JavaScript to submit a question.</p></noscript>
+            <noscript><p class="qa-inline-error">Ask Jeno is temporarily unavailable while we complete setup.</p></noscript>
           </section>
 
           <section class="qa-panel qa-public-panel" aria-labelledby="published-title">

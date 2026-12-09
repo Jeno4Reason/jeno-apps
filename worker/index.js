@@ -1,4 +1,8 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import {
+  ASK_JENO_MAINTENANCE_MODE,
+  ASK_JENO_MAINTENANCE_MESSAGE
+} from "../ask/maintenance-config.js";
 
 const QUESTION_CATEGORIES = new Set([
   "General",
@@ -457,6 +461,9 @@ async function routeRequest(request, env, context) {
     return serveProtectedAdminAsset(request, url, env);
   }
   if (url.pathname === "/api/questions") {
+    if (request.method === "POST" && ASK_JENO_MAINTENANCE_MODE) {
+      return errorResponse(ASK_JENO_MAINTENANCE_MESSAGE, 503);
+    }
     if (!env.DB) return errorResponse("Published questions are temporarily unavailable.", 503);
     if (request.method === "GET") return listPublicQuestions(url, env);
     if (request.method === "POST") return submitQuestion(request, env, context);

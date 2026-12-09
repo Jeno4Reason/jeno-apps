@@ -16,6 +16,7 @@
     {
       "binding": "DB",
       "database_name": "jeno-questions",
+      "database_id": "809e5605-0ce4-4ee6-92f7-66e78acc5789",
       "migrations_dir": "migrations"
     }
   ]

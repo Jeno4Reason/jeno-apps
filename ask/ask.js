@@ -1,13 +1,25 @@
+import {
+  ASK_JENO_MAINTENANCE_MODE,
+  ASK_JENO_MAINTENANCE_MESSAGE
+} from "./maintenance-config.js";
+
 (function () {
   "use strict";
 
   const form = document.querySelector("#question-form");
   const status = document.querySelector("#question-status");
   const submitButton = document.querySelector("#question-submit");
+  const questionFields = document.querySelector("#question-fields");
+  const maintenanceNotice = document.querySelector("#ask-maintenance-notice");
   const searchForm = document.querySelector("#public-search");
   const questionList = document.querySelector("#public-questions");
   const resultsStatus = document.querySelector("#public-results-status");
   const loadMoreButton = document.querySelector("#public-load-more");
+  if (questionFields) questionFields.disabled = ASK_JENO_MAINTENANCE_MODE;
+  if (maintenanceNotice) {
+    maintenanceNotice.hidden = !ASK_JENO_MAINTENANCE_MODE;
+    maintenanceNotice.textContent = ASK_JENO_MAINTENANCE_MODE ? ASK_JENO_MAINTENANCE_MESSAGE : "";
+  }
   if (!form || !questionList || !searchForm) return;
 
   let page = 1;
@@ -120,6 +132,10 @@
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (ASK_JENO_MAINTENANCE_MODE) {
+      status.textContent = ASK_JENO_MAINTENANCE_MESSAGE;
+      return;
+    }
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
