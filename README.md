@@ -46,7 +46,7 @@ Screenshot galleries are generated from the folders above; do not edit `gallery-
 
 ## Deploy to Cloudflare Workers
 
-The Worker entry point and D1 binding are configured in `wrangler.jsonc`. Static files are served from the repository root through the `ASSETS` binding. `.assetsignore` excludes Worker source, dependencies, migrations, and local/build tooling while keeping the public website, including `/ask/` and the owner-protected `/admin/` dashboard.
+The Worker entry point and static asset binding are configured in `wrangler.jsonc`. Static files are served from the repository root through the `ASSETS` binding. `.assetsignore` excludes Worker source, dependencies, and local/build tooling so only website files are deployed as assets.
 
 Validate the build and Wrangler configuration without deploying:
 
@@ -62,4 +62,4 @@ Deploy with:
 npm run deploy
 ```
 
-Before deploying, configure the D1 database ID and the Worker environment values/secrets required by the question system in Cloudflare. Apply the remote database migration with `npm run db:migrate:remote` after the D1 database is configured. The migration changes that remote database; `npm run deploy` deploys the Worker. Neither command creates the D1 database or configures Cloudflare Access and Worker secrets for you.
+`npm run deploy` regenerates the screenshot manifest and deploys the Worker with the static website assets.

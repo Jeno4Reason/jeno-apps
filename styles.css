@@ -77,9 +77,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .panel-heading h2 { margin: 0; font-size: 1.5625rem; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 .panel-count { color: rgba(158, 171, 201, .3); font-family: var(--font-display); font-size: 1.875rem; }
 .release-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(165, 185, 231, .1); }
-.app-symbol { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 11px; font-size: 23px; }
-.jeno-symbol { background: rgba(40, 100, 240, .17); color: #6e9aff; }
-.swara-symbol { background: rgba(213, 171, 72, .12); color: #d7b55f; }
+.release-app-icon { display: block; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 24%; object-fit: contain; }
+.release-app-icon-frame { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 24%; background: #080d20; }
+.release-app-icon-frame .release-app-icon { width: 100%; height: 100%; }
 .release-copy { display: grid; min-width: 0; gap: 1px; }
 .release-copy strong { font-size: 13px; font-weight: 600; }
 .release-copy small { color: var(--quiet); font-size: 10px; }
@@ -96,11 +96,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .section { padding-block: 112px; }
 .section-apps { background: var(--background-secondary); }
-.qa-maintenance-notice { display: flex; align-items: flex-start; gap: 12px; max-width: 700px; margin: 22px 0 0; padding: 15px 18px; border: 1px solid rgba(37, 217, 232, .28); border-radius: 8px; background: rgba(37, 217, 232, .075); color: var(--text); line-height: 1.55; }
-.qa-maintenance-notice::before { flex: 0 0 7px; width: 7px; height: 7px; margin-top: .55em; border-radius: 50%; background: var(--cyan); content: ""; }
-.qa-maintenance-notice[hidden] { display: none; }
-.qa-form-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
-.qa-form-fields:disabled { opacity: .62; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 52px; }
 .section-heading .eyebrow { margin-bottom: 18px; }
 .section-heading h2, .contact-inner h2 { margin-bottom: 0; font-size: clamp(2.125rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.14; text-wrap: balance; }
@@ -110,9 +105,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .app-card { min-width: 0; overflow: hidden; padding: 25px; border: 1px solid rgba(165, 185, 231, .14); border-radius: 12px; background: var(--card); transition: transform .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out; }
 .app-card-top { display: flex; align-items: flex-start; gap: 15px; }
 .app-card-icon { display: grid; flex: 0 0 56px; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(110, 154, 255, .18); border-radius: 14px; background: rgba(40, 100, 240, .16); color: #8eafff; font-size: 27px; }
-.app-icon-complete { display: block; border: 0; border-radius: 0; background: none; object-fit: contain; }
-.app-icon-frame { border-color: rgba(215, 181, 95, .22); background: #080d20; }
-.app-icon-art { display: block; width: 100%; height: 100%; object-fit: contain; }
+.app-icon-complete { display: block; border: 0; border-radius: 24%; background: none; object-fit: contain; }
+.app-icon-frame { border-color: rgba(215, 181, 95, .22); border-radius: 24%; background: #080d20; }
+.app-icon-art { display: block; width: 100%; height: 100%; border-radius: 24%; object-fit: contain; }
 .app-card-heading { min-width: 0; flex: 1; }
 .app-card-heading h3 { margin: 0 0 2px; font-size: 1.3125rem; letter-spacing: -.02em; }
 .app-card-heading p { margin: 0; color: var(--muted); font-size: 11px; }
@@ -204,6 +199,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .contact-inner h2 { font-size: clamp(2.0625rem, 4vw, 2.8125rem); }
 .contact-note { max-width: 350px; }
 .contact-note p { margin-bottom: 19px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.contact-telegram { min-height: 48px; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: rgba(18, 24, 50, .58); color: var(--text); font-size: 13px; font-weight: 600; transition: border-color .18s ease, transform .18s ease; }
+.contact-telegram svg { width: 18px; height: 18px; color: var(--cyan); }
 
 .site-footer { background: #070b19; }
 .footer-main { display: grid; grid-template-columns: 1fr auto auto; align-items: start; gap: 85px; padding-block: 48px 40px; }
@@ -221,8 +219,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 .breadcrumbs a { color: var(--muted); }
 .detail-head { display: flex; align-items: center; gap: 18px; }
 .detail-icon { display: grid; flex: 0 0 72px; place-items: center; width: 72px; height: 72px; border: 1px solid rgba(110, 154, 255, .22); border-radius: 18px; background: rgba(40, 100, 240, .16); color: #8eafff; font-size: 34px; }
-.detail-icon.app-icon-complete { display: block; border: 0; border-radius: 0; background: none; object-fit: contain; }
-.detail-icon.app-icon-frame { border-color: rgba(215, 181, 95, .24); background: #080d20; }
+.detail-icon.app-icon-complete { display: block; border: 0; border-radius: 24%; background: none; object-fit: contain; }
+.detail-icon.app-icon-frame { border-color: rgba(215, 181, 95, .24); border-radius: 24%; background: #080d20; }
 .detail-title { margin: 0; font-size: clamp(2.375rem, 5vw, 3.625rem); letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
 .detail-category { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .detail-description { max-width: 690px; margin: 27px 0 22px; color: #c3cee4; font-size: 1rem; line-height: 1.7; text-wrap: pretty; }
@@ -363,6 +361,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   .breadcrumbs a:hover { color: var(--text); }
   .button-primary:hover { background: #3973ff; transform: translateY(-1px); }
   .button-secondary:hover { border-color: rgba(37, 217, 232, .5); }
+  .contact-telegram:hover { border-color: rgba(37, 217, 232, .5); transform: translateY(-1px); }
   .download-button[href]:hover { border-color: rgba(37, 217, 232, .55); background: #3973ff; transform: translateY(-1px); }
   .download-external { transition: transform .18s ease; }
   .download-button[href]:hover .download-external { transform: translate(2px, -2px); }
