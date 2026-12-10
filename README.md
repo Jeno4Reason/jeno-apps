@@ -18,6 +18,10 @@ The app detail pages are available at:
 - `/apps/jeno-music/`
 - `/apps/swara/`
 
+## Search indexing
+
+`robots.txt` allows public pages to be crawled and points to `sitemap.xml`. Update the sitemap when adding public routes. After deployment, add `https://jeno.jenoapps.workers.dev/` as a URL-prefix property in Google Search Console and submit `https://jeno.jenoapps.workers.dev/sitemap.xml`.
+
 ## App screenshots
 
 Drop JPG, JPEG, PNG or WEBP images into the matching folder:

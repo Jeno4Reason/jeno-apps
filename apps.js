@@ -12,7 +12,7 @@ window.JENO_APPS = {
     platform: "Android",
     category: "Music Player",
     status: "Coming Soon",
-    description: "A personalized, offline-first Android music player planned for version 1.0, with a browsable local library, flexible playback and a listening experience you can make your own.",
+    description: "A personalized Android music player planned for version 1.0, with a browsable local library, online song listening and flexible playback.",
     iconImage: "/assets/images/app-icons/jeno-music.jpeg",
     iconAlt: "Jeno Music original app icon",
     icon: "♫",
@@ -23,13 +23,26 @@ window.JENO_APPS = {
     releaseDate: null,
     releaseType: "Coming Soon",
     releaseNotes: null,
+    screenshotAlt: {
+      "Screenshot_20261209-171822.png": "Jeno Music home screen showing recently played tracks and favorites.",
+      "Screenshot_20261209-171828.png": "Jeno Music Now Playing screen with album artwork, playback controls and queue or lyrics options.",
+      "Screenshot_20261209-171855.png": "Jeno Music online music screen showing Jamendo and YouTube Music source tabs and trending tracks."
+    },
     featureHighlights: [
       { icon: "library", title: "Personal Music Library" },
+      { icon: "stream", title: "Online Song Listening" },
       { icon: "queue", title: "Personalized Playback" },
       { icon: "theme", title: "Custom Themes" },
       { icon: "lyrics", title: "Lyrics & Equalizer" }
     ],
     features: [
+      {
+        category: "Online Music",
+        icon: "stream",
+        items: [
+          { icon: "stream", title: "Online song listening", description: "Listen to songs online." }
+        ]
+      },
       {
         category: "Music Library",
         icon: "library",
@@ -92,6 +105,11 @@ window.JENO_APPS = {
     releaseDate: null,
     releaseType: "Beta",
     releaseNotes: null,
+    screenshotAlt: {
+      "Screenshot_20261209-165721.png": "Swara home screen showing Daily Mixes and recently played music.",
+      "Screenshot_20261209-165729.png": "Swara Friends screen showing a chat and a friend's recent listening activity.",
+      "Screenshot_20261209-170033.png": "Swara Now Playing screen showing synchronized Sinhala lyrics and playback controls."
+    },
     featureHighlights: [
       { icon: "stream", title: "Online + Offline Music" },
       { icon: "lyrics", title: "Synchronized Lyrics" },

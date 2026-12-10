@@ -5,20 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080d20">
     <meta name="description" content="Jeno Apps is the official home of Android applications by independent developer Janith Prabodha, known as Jeno.">
+    <meta name="robots" content="index,follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jeno Apps — Applications by Jeno">
     <meta property="og:description" content="Explore Android applications built with passion by Janith Prabodha.">
-    <meta property="og:image" content="/assets/images/jeno_logo.jpeg">
+    <meta property="og:url" content="https://jeno.jenoapps.workers.dev/">
+    <meta property="og:image" content="https://jeno.jenoapps.workers.dev/assets/images/jeno_logo.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Jeno Apps logo">
     <meta property="og:site_name" content="Jeno Apps">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="/assets/images/jeno_logo.jpeg">
+    <meta name="twitter:title" content="Jeno Apps — Applications by Jeno">
+    <meta name="twitter:description" content="Explore Android applications built with passion by Janith Prabodha.">
+    <meta name="twitter:image" content="https://jeno.jenoapps.workers.dev/assets/images/jeno_logo.jpeg">
+    <meta name="twitter:image:alt" content="Jeno Apps logo">
     <title>Jeno Apps — Applications by Jeno</title>
-    <link rel="icon" href="assets/images/jeno_logo.jpeg" type="image/jpeg">
+    <link rel="canonical" href="https://jeno.jenoapps.workers.dev/">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/images/jeno_logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jeno.jenoapps.workers.dev/#website",
+            "url": "https://jeno.jenoapps.workers.dev/",
+            "name": "Jeno Apps",
+            "description": "Android applications by independent developer Janith Prabodha.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://jeno.jenoapps.workers.dev/#developer",
+            "name": "Janith Prabodha",
+            "alternateName": "Jeno",
+            "url": "https://jeno.jenoapps.workers.dev/#about"
+          }
+        ]
+      }
+    </script>
     <script src="gallery-data.js" defer></script>
     <script src="apps.js" defer></script>
     <script src="main.js" defer></script>
@@ -50,7 +82,7 @@
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span> CREATE • INNOVATE • INSPIRE</p>
             <h1 id="hero-title"><span class="hero-title-line">Technology, creativity</span><span class="hero-title-line hero-title-accent">&amp; applications.</span></h1>
-            <p class="hero-intro">Explore applications built with passion, designed for everyday experiences.</p>
+            <p class="hero-intro">Explore independent Android music apps, from local-library listening to online discovery.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#applications">Explore Applications <span aria-hidden="true">↗</span></a>
               <a class="button button-secondary" href="#about">Meet the Developer <span aria-hidden="true">↓</span></a>
@@ -75,6 +107,7 @@
               <div class="release-item">
                 <img class="release-app-icon" src="assets/images/app-icons/jeno-music.jpeg" alt="" width="42" height="42">
                 <span class="release-copy"><strong>Jeno Music</strong><small>Android · Music Player</small></span>
+                <span class="release-state coming-soon-state">COMING SOON</span>
               </div>
               <div class="release-item">
                 <span class="release-app-icon-frame" aria-hidden="true"><img class="release-app-icon" src="assets/images/app-icons/swara.jpeg" alt="" width="42" height="42"></span>
@@ -135,7 +168,7 @@
           </div>
           <div class="about-copy">
             <p class="eyebrow">03 / ABOUT THE DEVELOPER</p>
-            <h2 id="about-title" class="reveal-heading">Hi, I'm <span class="reveal-line title-accent">Janith Prabodha.</span></h2>
+            <h2 id="about-title" class="reveal-heading" aria-label="Hi, I'm Janith Prabodha.">Hi, I'm <span class="reveal-line about-name" data-typewriter="Janith Prabodha." aria-hidden="true"><span class="about-name-reserve title-accent">Janith Prabodha.</span><span class="about-name-output title-accent"></span></span></h2>
             <p class="about-lead">Known as Jeno, I'm an independent developer and technology enthusiast who enjoys creating useful applications and exploring innovative ideas.</p>
             <p>Jeno Apps is my official platform for sharing my projects, Android applications, updates and future releases.</p>
             <div class="signature-block">

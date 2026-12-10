@@ -52,7 +52,8 @@
       : "";
     const content = screenshots.length
       ? '<ul class="screenshot-track" id="' + galleryId + '">' + screenshots.map((image, index) => {
-        const alt = app.name + " screenshot " + (index + 1) + " of " + screenshots.length;
+        const description = app.screenshotAlt && app.screenshotAlt[image.filename];
+        const alt = description || (app.name + " screenshot " + (index + 1) + " of " + screenshots.length);
         return '<li class="screenshot-slide"><button class="screenshot-preview" type="button" aria-label="Enlarge ' +
           escapeAttribute(alt) + '"><img src="' + escapeAttribute(image.src) + '" alt="' + escapeAttribute(alt) +
           '" loading="lazy" decoding="async"></button></li>';
@@ -183,16 +184,15 @@
     catalog.innerHTML = Object.keys(apps).map((key) => {
       const app = apps[key];
       const releaseNotes = app.releaseNotes ||
-        (app.status === "Coming Soon" ? "Planned for a future release." : "Release notes coming soon.");
+        (app.status === "Coming Soon" ? "Planned for a future release." : "Release notes not provided.");
       return '<article class="app-card">' +
         '<div class="app-card-top">' +
           renderAppIcon(app, false) +
           '<div class="app-card-heading"><h3>' + app.name + '</h3><p>' + app.category + '</p></div>' +
-          (app.status === "Coming Soon" ? "" :
-            '<span class="status-badge' + getStatusClass(app) + '">' + app.status + '</span>') +
+          '<span class="status-badge' + getStatusClass(app) + '">' + app.status + '</span>' +
         '</div>' +
         '<p class="app-description">' + app.description + '</p>' +
-        '<div class="app-meta"><span class="meta-chip">Version ' + app.version + '</span><span class="meta-chip">' + app.platform + '</span><span class="meta-chip">' + app.iconLabel + '</span>' +
+        '<div class="app-meta"><span class="meta-chip">' + (app.status === "Coming Soon" ? "Planned version " : "Version ") + app.version + '</span><span class="meta-chip">' + app.platform + '</span><span class="meta-chip">' + app.iconLabel + '</span>' +
           (app.packageName ? '<span class="meta-chip">Package ' + app.packageName + '</span>' : '') +
         '</div>' +
         '<h4 class="gallery-title">Screenshots</h4>' +
@@ -264,7 +264,7 @@
 
     const meta = document.querySelector("#detail-meta");
     if (meta) {
-      meta.innerHTML = '<span class="meta-chip">Version ' + app.version + '</span>' +
+      meta.innerHTML = '<span class="meta-chip">' + (app.status === "Coming Soon" ? "Planned version " : "Version ") + app.version + '</span>' +
         '<span class="meta-chip">' + app.platform + '</span>' +
         '<span class="meta-chip">' + app.iconLabel + '</span>' +
         (app.packageName ? '<span class="meta-chip">Package ' + app.packageName + '</span>' : '');
@@ -307,13 +307,23 @@
     const notes = document.querySelector("#detail-notes");
     if (notes) notes.textContent = app.releaseNotes || "Release notes have not been provided yet.";
     const asideVersion = document.querySelector("#aside-version");
-    if (asideVersion) asideVersion.textContent = app.version;
+    if (asideVersion) asideVersion.textContent = app.status === "Coming Soon" ? "Planned " + app.version : app.version;
     const asideDate = document.querySelector("#aside-date");
-    if (asideDate) asideDate.textContent = app.releaseDate || "Not provided";
+    if (asideDate) {
+      const dateRow = asideDate.closest("div");
+      if (app.releaseDate) {
+        asideDate.textContent = app.releaseDate;
+        if (dateRow) dateRow.hidden = false;
+      }
+      else if (dateRow) dateRow.hidden = true;
+    }
     const asideSize = document.querySelector("#aside-size");
     if (asideSize) {
       const sizeRow = asideSize.closest("div");
-      if (app.apkSize) asideSize.textContent = app.apkSize;
+      if (app.apkSize) {
+        asideSize.textContent = app.apkSize;
+        if (sizeRow) sizeRow.hidden = false;
+      }
       else if (sizeRow) sizeRow.hidden = true;
     }
     const asidePackage = document.querySelector("#aside-package");
@@ -501,6 +511,26 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
+          const typewriter = entry.target.querySelector("[data-typewriter]");
+          if (typewriter) {
+            const output = typewriter.querySelector(".about-name-output");
+            const characters = Array.from(typewriter.dataset.typewriter || "");
+            if (output && characters.length) {
+              typewriter.classList.add("is-typing");
+              let index = 0;
+              const typeNextCharacter = () => {
+                output.textContent = characters.slice(0, ++index).join("");
+                if (index < characters.length) {
+                  window.setTimeout(typeNextCharacter, 72);
+                  return;
+                }
+                typewriter.classList.remove("is-typing");
+                typewriter.classList.add("is-typed");
+                window.setTimeout(() => typewriter.classList.remove("is-typed"), 1600);
+              };
+              typeNextCharacter();
+            }
+          }
           observer.unobserve(entry.target);
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeno.jenoapps.workers.dev/sitemap.xml
