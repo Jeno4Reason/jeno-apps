@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080d20">
     <meta name="description" content="Jeno Apps is the official home of Android applications by independent developer Janith Prabodha, known as Jeno.">
-    <meta name="robots" content="index,follow">
+    <meta name="keywords" content="Jeno Apps, Jeno, Janith Prabodha, Android apps, independent Android developer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://jeno.jenoapps.workers.dev/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jeno Apps — Applications by Jeno">
     <meta property="og:description" content="Explore Android applications built with passion by Janith Prabodha.">
@@ -22,7 +24,6 @@
     <meta name="twitter:image" content="https://jeno.jenoapps.workers.dev/assets/images/jeno_logo.jpeg">
     <meta name="twitter:image:alt" content="Jeno Apps logo">
     <title>Jeno Apps — Applications by Jeno</title>
-    <link rel="canonical" href="https://jeno.jenoapps.workers.dev/">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/images/jeno_logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,11 +35,24 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://jeno.jenoapps.workers.dev/#organization",
+            "name": "Jeno Apps",
+            "url": "https://jeno.jenoapps.workers.dev/",
+            "logo": "https://jeno.jenoapps.workers.dev/assets/images/jeno_logo.jpeg",
+            "founder": {
+              "@id": "https://jeno.jenoapps.workers.dev/#developer"
+            }
+          },
+          {
             "@type": "WebSite",
             "@id": "https://jeno.jenoapps.workers.dev/#website",
             "url": "https://jeno.jenoapps.workers.dev/",
             "name": "Jeno Apps",
             "description": "Android applications by independent developer Janith Prabodha.",
+            "publisher": {
+              "@id": "https://jeno.jenoapps.workers.dev/#organization"
+            },
             "inLanguage": "en"
           },
           {
